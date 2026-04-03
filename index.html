@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Kinetic Brasserie | Fast Food Hub</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#6e6d6d",
+              "surface-container-highest": "#dfdcdc",
+              "surface-container-high": "#e4e2e1",
+              "tertiary-dim": "#504f4f",
+              "error": "#b41340",
+              "on-primary-fixed": "#000000",
+              "error-dim": "#a70138",
+              "background": "#f9f6f5",
+              "surface-container-low": "#f3f0ef",
+              "on-surface-variant": "#5c5b5b",
+              "surface": "#f9f6f5",
+              "secondary": "#705900",
+              "surface-tint": "#bb0100",
+              "surface-variant": "#dfdcdc",
+              "inverse-on-surface": "#9e9c9c",
+              "on-error-container": "#510017",
+              "on-primary-container": "#4f0000",
+              "outline-variant": "#afadac",
+              "on-secondary-container": "#584500",
+              "tertiary-fixed-dim": "#f3f0ef",
+              "on-tertiary": "#f5f2f1",
+              "on-secondary-fixed": "#413200",
+              "tertiary": "#5c5b5b",
+              "inverse-surface": "#0e0e0e",
+              "on-primary-fixed-variant": "#600000",
+              "tertiary-container": "#ffffff",
+              "secondary-container": "#fecb00",
+              "error-container": "#f74b6d",
+              "on-secondary": "#fff1d5",
+              "surface-container-lowest": "#ffffff",
+              "primary-dim": "#a40100",
+              "primary": "#bb0100",
+              "primary-fixed": "#ff7763",
+              "secondary-dim": "#624d00",
+              "inverse-primary": "#ff5540",
+              "on-primary": "#ffefed",
+              "on-secondary-fixed-variant": "#634e00",
+              "on-error": "#ffefef",
+              "surface-container": "#eae7e7",
+              "primary-fixed-dim": "#ff5b47",
+              "surface-bright": "#f9f6f5",
+              "tertiary-fixed": "#ffffff",
+              "on-background": "#2f2f2e",
+              "on-surface": "#2f2f2e",
+              "on-tertiary-container": "#636262",
+              "primary-container": "#ff7763",
+              "secondary-fixed": "#fecb00",
+              "secondary-fixed-dim": "#eebe00",
+              "on-tertiary-fixed": "#515050",
+              "outline": "#787676",
+              "surface-dim": "#d6d4d3"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Be Vietnam Pro"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .food-bleed {
+            filter: drop-shadow(0 25px 25px rgba(0,0,0,0.15));
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #bb0100 0%, #ff7763 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-background antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f9f6f5]/80 dark:bg-[#0e0e0e]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(187,1,0,0.05)]">
+<nav class="flex justify-between items-center px-6 py-4 max-w-full mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#bb0100] text-2xl">menu</span>
+<span class="text-2xl font-black italic tracking-tighter text-[#bb0100] dark:text-white uppercase font-headline">The Kinetic Brasserie</span>
+</div>
+<div class="hidden md:flex gap-8 items-center font-headline font-bold text-sm tracking-tight">
+<a class="text-[#bb0100] border-b-4 border-[#bb0100] pb-1" href="#home">Home</a>
+<a class="text-[#0e0e0e] dark:text-[#f9f6f5] hover:text-[#bb0100] transition-colors" href="#menu">Menu</a>
+<a class="text-[#0e0e0e] dark:text-[#f9f6f5] hover:text-[#bb0100] transition-colors" href="#about">About</a>
+<a class="text-[#0e0e0e] dark:text-[#f9f6f5] hover:text-[#bb0100] transition-colors" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-[#bb0100] text-2xl cursor-pointer hover:opacity-80 transition-all active:scale-95">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-secondary-container text-on-secondary-fixed text-[10px] font-bold px-1.5 py-0.5 rounded-full" id="global-order-count">0</span>
+</div>
+</div>
+</nav>
+</header>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-6 overflow-hidden min-h-screen flex items-center" id="home">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="relative z-10">
+<span class="inline-block py-1 px-4 mb-6 bg-secondary-container text-on-secondary-fixed font-headline font-bold text-xs uppercase tracking-widest rounded-sm">Fast Food Hub</span>
+<h1 class="font-headline font-extrabold text-5xl md:text-7xl lg:text-8xl text-inverse-surface leading-[0.9] tracking-tighter mb-8 italic">
+                    Delicious <span class="text-primary italic">Fast Food</span> Delivered to You
+                </h1>
+<p class="text-lg md:text-xl text-tertiary mb-10 max-w-lg leading-relaxed">
+                    Experience the crunch of perfection. We blend street-style kinetic energy with gourmet precision to bring you the ultimate feast.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+<button class="kinetic-gradient text-on-primary font-headline font-bold py-4 px-10 rounded-full text-lg shadow-lg hover:scale-105 transition-transform active:scale-95 flex items-center gap-3 group" id="hero-order-btn">
+                        Order Now
+                        <span class="bg-white/20 px-2 py-0.5 rounded text-sm" id="click-counter">0</span>
+</button>
+<span class="text-outline font-headline font-bold text-sm tracking-widest uppercase py-4 px-6 cursor-pointer hover:text-primary transition-colors">View Daily Specials</span>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<img class="food-bleed w-full max-w-xl mx-auto rounded-3xl relative z-20 rotate-3 hover:rotate-0 transition-transform duration-500" data-alt="gourmet double cheeseburger with melting cheddar, fresh lettuce, and tomato on a toasted brioche bun, editorial lighting, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW6IX_ipnxMI2l1h-etcdzO_h2__I7LvF2kqLGGAolGd1k4OAKOyuoR7XVpaTsc0CzdEYPqehnSYgblznWvdrlXyon271Gic5iQMepW54b6DfjVXmE8BdKrOraVXZyU1FP9skEFzEhcgDKI__jgPsaNPd5VM1pIvLXYv1uhlylSTl-C0PXAo95Kycd_uWRvza9NpeXsnjsb6w2sJjdTbw1AQs7emVQijcgLxG6eF2N8mOVCVCygal1k6rufUMTmGZ0_YaiEYC1e3w"/>
+<div class="absolute -bottom-10 -left-10 bg-surface-container-lowest p-6 rounded-2xl shadow-xl z-30 max-w-[200px]">
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-xs font-bold leading-tight">"The best burger I've had this decade. Period."</p>
+<p class="text-[10px] text-tertiary mt-2">— Chef Marco V.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Section (Bento Style) -->
+<section class="py-24 bg-surface-container-low" id="menu">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="font-headline font-black text-4xl md:text-6xl text-inverse-surface tracking-tighter uppercase mb-4">The Menu</h2>
+<p class="text-tertiary text-lg">Curated flavors for the modern palate.</p>
+</div>
+<button class="hidden md:block py-2 px-6 border-2 border-primary text-primary font-headline font-bold rounded-full hover:bg-primary hover:text-on-primary transition-colors">Explore All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Burger Item -->
+<div class="md:col-span-2 md:row-span-2 group bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+<div class="h-64 md:h-80 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="thick juicy beef burger with crispy bacon and caramelized onions on dark wood background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACnOkJMbOUF6ar-8a_Dt0GlAW7pGizjvJXnn13vW4NY0KUZO4xaRFS0dtXFHpXU6XoPgoQmGuABLZHTYl8pW3bTopOt2Fi-ljXD0PIUIIteXmlbyG0A-hB3bb_1BHfhPTHWuOwkl9Mw0vLDsqbkqUk1qt3U92vR1l3yuZTsBBmmznaIIHDspzAYyvKbNKg3jTaSevem6U7jngBBYEJokWuxUK1FsZzEf6sYeXCi3aaDA5Nefc9TbEl0lozS_aD7upCuXDyF0wSNrg"/>
+<div class="absolute top-4 right-4 bg-secondary-container text-on-secondary-fixed text-xs font-black px-3 py-1 rounded-sm">BEST SELLER</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline font-extrabold text-3xl group-hover:text-primary transition-colors">The Kinetic King</h3>
+<span class="font-headline font-black text-2xl text-primary">$14.99</span>
+</div>
+<p class="text-on-surface-variant mb-6 text-lg">Double wagyu beef, aged cheddar, truffle aioli, and kinetic sauce on a house-baked bun.</p>
+<button class="menu-add-btn w-full py-4 bg-surface-container-highest font-headline font-bold rounded-full hover:bg-primary hover:text-on-primary transition-all">Add to Bag</button>
+</div>
+</div>
+<!-- Pizza Item -->
+<div class="group bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="neapolitan style pizza with fresh basil and mozzarella bubbles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC06Y94bUt4gXkFSjGUYg8mZ8fTn9QaiGWhKmFm3w3dgPx_34sQZeMGM_wgPJCgCvcvCtv6mkQs9SxVjfwBo2VOlQrnpV4yl4gZofbNRedUo1PoM5ijDVDHwGxa6HpgXmHTVQ8zgVO47S2ZaQKjaDAyrIFB0SMDE5F5A0FIeHgp8DpT2EHfNUFYT_BOVSjF-fS0rTwZiDeF5YAXS4FP0xBWTUio_sw1YRBJNDXFFknV_rj59QO2X40V1nit2R8JWJ48ULRhBRoAP4E"/>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl mb-1">Neon Margherita</h3>
+<span class="font-headline font-black text-lg text-primary mb-4 block">$12.50</span>
+<button class="menu-add-btn w-full py-3 bg-surface-container-highest font-headline font-bold rounded-full text-sm hover:bg-primary hover:text-on-primary transition-all">Add to Bag</button>
+</div>
+</div>
+<!-- Fries Item -->
+<div class="group bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="crispy golden french fries with rosemary salt in a modern black bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACEUMaApv-cYKxlRyK0rXhe1B2cxk0iyBhq5lV4WMSFuyORFOiAMeAsI7slhlQy9DH2HymaL52nuB0ne6PrHac42732OKqoyEv2NOcvWCrRIIw_HaJWk9fsZUOFCi3YVxG_tow1lkHrY7CgCI-jMDS5Bg7ZFCs8IHxItFMjD_FUt4Qqm5ontNC5gY-DeeoHhVgTrJHAUnhNrdHg-pRX0ZxW00T6edojZ25g4cBfoMGVeq_CBRhlHl646pgjLW_eDiPXdYTdIJdxrc"/>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl mb-1">Volcano Fries</h3>
+<span class="font-headline font-black text-lg text-primary mb-4 block">$6.99</span>
+<button class="menu-add-btn w-full py-3 bg-surface-container-highest font-headline font-bold rounded-full text-sm hover:bg-primary hover:text-on-primary transition-all">Add to Bag</button>
+</div>
+</div>
+<!-- Drinks Item -->
+<div class="md:col-span-2 group bg-inverse-surface text-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col md:flex-row">
+<div class="md:w-1/2 h-48 md:h-auto overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="colorful fruit infused soda with ice and mint in a tall glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNp7RhrZscEccIQPUkooD2OGpYgRMIilkc9jXvUvRK9odIJLu_efe5Sxtv1v3P8eYueueJBtxMgcqgjBdaLmb3CJcL54--fZ05k6_BoAYacGwSsVnz0Z_H2Dk874w91VrrWYPNVOkTCGqvM8mKGNL7jfaz2-cwRsC76sIbP2fXSONJGbu7jZkvNfwTKoyDUXKf3dSXl4kpoB3Aq3bEHi5MfdFQkTcJWUanTynPsbm2Ni4CkaF7NeJqoWc6j_0_ZRkU7vWNKg7iuxs"/>
+</div>
+<div class="p-8 md:w-1/2 flex flex-col justify-center">
+<h3 class="font-headline font-bold text-2xl mb-2">Kinetic Brews</h3>
+<p class="text-outline-variant text-sm mb-6">Craft sodas and artisanal shakes made with organic milk.</p>
+<div class="flex justify-between items-center mt-auto">
+<span class="font-headline font-black text-xl text-primary-fixed">$4.50+</span>
+<button class="menu-add-btn py-2 px-6 bg-primary font-headline font-bold rounded-full text-sm hover:scale-105 transition-transform">Add</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 px-6" id="about">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2 order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<img class="w-full h-64 object-cover rounded-2xl" data-alt="chef hands preparing a burger with precision in a high-end industrial kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQRYmonKfCMZtboRVnTOeCgbch8ZUtzXbLN988PcyNN9RywN4x_6jiCPKo8xmwhmezQp2v3FoOCOrOLkbI5gxI7FbzX8sJAVtoT2veVqMbqmW2SNGLQumTfewYKkqnPkkThG2F-nTrPP0thNHoip7hWw_I1nM7_K_v3t6P21_RBvvD7BGShK7_-iwgaLi1P7X4xFeizr7TFIFGl1SLEsVSo7pDTcZxhOXNYrQCAH5IgbId_ZqJSjs6DvgTpj30gwj1teahBoXTt4s"/>
+<img class="w-full h-64 object-cover rounded-2xl mt-8" data-alt="modern industrial restaurant interior with neon signs and dark wood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUntEW1piZ-WMKuHddPilW0iXKyaimdt6flW9lNs1UyGmKvK0a9DN7Q2kDRwEglMfL8KdC36jzhS5H7jM3s9I4GfhDTNQ7LsnyFNMsmrmbFQOTfV67r8s-pwWFIh7l7QkEQMDuQPJ1-c4fhKudpH0qk_PzIHXCaqFbTyWWzjvuHODsZTpoJfXznj2MoC9KXi_ufsPqqUqg8c0zny7_Dmcrh-93fF6RkbHmcDHWGHfY4bpJ7FtyPoaCgCNEAdrOOYqVEeS6iukZatM"/>
+</div>
+</div>
+<div class="lg:w-1/2 order-1 lg:order-2">
+<span class="text-primary font-headline font-bold uppercase tracking-[0.2em] mb-4 block">Our Story</span>
+<h2 class="font-headline font-black text-4xl md:text-6xl text-inverse-surface mb-8 leading-tight italic">Beyond the <br/>Standard <span class="text-primary">Bite.</span></h2>
+<p class="text-tertiary text-lg mb-6 leading-relaxed">
+                    Founded in 2021, The Kinetic Brasserie was born from a simple obsession: Why can't fast food be high art? We threw out the rulebook of soggy fries and mystery meats.
+                </p>
+<p class="text-tertiary text-lg mb-10 leading-relaxed">
+                    We source our beef from local sustainable farms and bake our buns every four hours. Our kinetic energy comes from the speed of our service without ever sacrificing the soul of the dish.
+                </p>
+<div class="flex gap-8 border-t border-outline-variant/20 pt-8">
+<div>
+<span class="block font-headline font-black text-3xl text-primary">15min</span>
+<span class="text-xs uppercase font-bold tracking-widest text-outline">Delivery Avg</span>
+</div>
+<div>
+<span class="block font-headline font-black text-3xl text-primary">100%</span>
+<span class="text-xs uppercase font-bold tracking-widest text-outline">Fresh Organic</span>
+</div>
+<div>
+<span class="block font-headline font-black text-3xl text-primary">24/7</span>
+<span class="text-xs uppercase font-bold tracking-widest text-outline">Cravings Met</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-inverse-surface text-white" id="contact">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h2 class="font-headline font-black text-4xl md:text-6xl mb-4 italic tracking-tighter uppercase">Get in Touch</h2>
+<p class="text-outline-variant mb-16 max-w-xl mx-auto">Have a catering request or just want to tell us how much you loved the Kinetic King? Drop us a line.</p>
+<form class="text-left space-y-6" id="contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-headline font-bold text-xs uppercase tracking-widest px-1" for="name">Name</label>
+<input class="w-full bg-tertiary/10 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary transition-all text-white placeholder:text-outline-variant" id="name" placeholder="John Doe" type="text"/>
+<p class="text-error text-xs font-bold px-1 hidden" id="name-error">Please enter your name.</p>
+</div>
+<div class="space-y-2">
+<label class="font-headline font-bold text-xs uppercase tracking-widest px-1" for="email">Email</label>
+<input class="w-full bg-tertiary/10 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary transition-all text-white placeholder:text-outline-variant" id="email" placeholder="john@example.com" type="email"/>
+<p class="text-error text-xs font-bold px-1 hidden" id="email-error">Please enter a valid email.</p>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-headline font-bold text-xs uppercase tracking-widest px-1" for="message">Message</label>
+<textarea class="w-full bg-tertiary/10 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary transition-all text-white placeholder:text-outline-variant" id="message" placeholder="Tell us everything..." rows="4"></textarea>
+<p class="text-error text-xs font-bold px-1 hidden" id="message-error">Message cannot be empty.</p>
+</div>
+<div class="text-center pt-4">
+<button class="kinetic-gradient w-full md:w-auto py-5 px-16 rounded-full font-headline font-bold text-xl uppercase tracking-tighter hover:scale-105 transition-transform active:scale-95" type="submit">Send Message</button>
+<p class="mt-4 text-secondary-container font-headline font-bold hidden flex items-center justify-center gap-2" id="form-success">
+<span class="material-symbols-outlined">check_circle</span> Message Sent!
+                    </p>
+</div>
+</form>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] w-full">
+<div class="flex flex-col md:flex-row justify-between items-center px-10 py-16 w-full max-w-7xl mx-auto">
+<div class="mb-8 md:mb-0">
+<span class="text-2xl font-black text-white italic uppercase font-headline">The Kinetic Brasserie</span>
+<p class="text-outline-variant text-sm mt-2 max-w-xs font-body">Speed, Style, and the Crunch of the Future. Join the revolution of fast food.</p>
+</div>
+<div class="flex flex-col items-center md:items-end gap-6">
+<div class="flex gap-6">
+<a class="text-[#afadac] hover:text-white transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-[#afadac] hover:text-white transition-all" href="#"><span class="material-symbols-outlined">thumb_up</span></a>
+<a class="text-[#afadac] hover:text-white transition-all" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+</div>
+<div class="flex flex-wrap justify-center gap-6 font-['Be_Vietnam_Pro'] text-[10px] uppercase tracking-widest">
+<a class="text-[#afadac] hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#afadac] hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-[#afadac] hover:text-white transition-colors" href="#">Shipping Info</a>
+<a class="text-[#afadac] hover:text-white transition-colors" href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+<div class="border-t border-white/5 py-8 text-center">
+<p class="text-[#afadac] text-[10px] uppercase tracking-widest">© 2024 The Kinetic Brasserie. All rights reserved.</p>
+</div>
+</footer>
+<!-- Logic Script -->
+<script>
+        /**
+         * GLOBAL STATE
+         * Using a plain object to store application-wide data that persists
+         * across different component interactions.
+         */
+        const AppState = {
+            totalOrders: 0,
+            isFormSubmitting: false
+        };
+
+        /**
+         * FUNCTION STATE (Local Persistence)
+         * Using a closure or a simple variable within a defined scope to
+         * manage state for specific interactive elements.
+         */
+        let clickCount = 0;
+
+        /**
+         * FUNCTION DECLARATIONS
+         * Defining reusable logic for handling UI interactions.
+         */
+        function updateGlobalCartUI() {
+            const counter = document.getElementById('global-order-count');
+            counter.innerText = AppState.totalOrders;
+            // Visual feedback for change
+            counter.classList.add('scale-150');
+            setTimeout(() => counter.classList.remove('scale-150'), 200);
+        }
+
+        function incrementHeroClick() {
+            clickCount++;
+            document.getElementById('click-counter').innerText = clickCount;
+            handleOrderAddition();
+        }
+
+        function handleOrderAddition() {
+            AppState.totalOrders++;
+            updateGlobalCartUI();
+        }
+
+        function validateEmail(email) {
+            return String(email)
+                .toLowerCase()
+                .match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+        }
+
+        /**
+         * ARROW FUNCTIONS & EVENT LISTENERS
+         * Modern syntax for succinct event handling and binding.
+         */
+        
+        // Handle Hero Button Click
+        document.getElementById('hero-order-btn').addEventListener('click', (e) => {
+            incrementHeroClick();
+        });
+
+        // Handle Menu Item Additions
+        document.querySelectorAll('.menu-add-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                handleOrderAddition();
+                // Button feedback
+                const originalText = btn.innerText;
+                btn.innerText = "Added!";
+                btn.classList.replace('bg-surface-container-highest', 'bg-secondary-container');
+                btn.classList.add('text-on-secondary-fixed');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-secondary-container', 'bg-surface-container-highest');
+                    btn.classList.remove('text-on-secondary-fixed');
+                }, 1000);
+            });
+        });
+
+        // Form Validation Logic (Local State Management)
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            let isValid = true;
+
+            // Simple validation state management
+            if (name.length < 2) {
+                document.getElementById('name-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('name-error').classList.add('hidden');
+            }
+
+            if (!validateEmail(email)) {
+                document.getElementById('email-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('email-error').classList.add('hidden');
+            }
+
+            if (message.trim().length === 0) {
+                document.getElementById('message-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('message-error').classList.add('hidden');
+            }
+
+            if (isValid) {
+                const submitBtn = e.target.querySelector('button');
+                submitBtn.innerText = "Sending...";
+                submitBtn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    document.getElementById('form-success').classList.remove('hidden');
+                    e.target.reset();
+                    submitBtn.innerText = "Send Message";
+                    submitBtn.disabled = false;
+                    
+                    setTimeout(() => {
+                        document.getElementById('form-success').classList.add('hidden');
+                    }, 5000);
+                }, 1500);
+            }
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body></html>
